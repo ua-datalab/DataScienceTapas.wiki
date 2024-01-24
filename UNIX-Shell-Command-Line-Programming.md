@@ -10,6 +10,7 @@
 
 The user can interact with the [Operating System](https://en.wikipedia.org/wiki/Operating_system) via a [Shell or Command Line Interpreter](https://en.wikipedia.org/wiki/Command-line_interface#Command-line_interpreter) or also known as Shell, that interprets a sequence of lines of text entered by a user. 
 
+For a full tutorial, see Software Carpentry: https://swcarpentry.github.io/shell-novice/01-intro.html
 ***
 
 ### Requirements
