@@ -86,6 +86,7 @@ Some commands to know:
     - `~` stands for home. You can use relative paths while navigating the shell.
 - `clear`: to remove all printed statements from your shell window
 - `history`: lists all previous commands used in the session
+- `whoami`: prints out the name of the user
 
 ***
 
