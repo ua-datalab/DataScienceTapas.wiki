@@ -124,7 +124,7 @@ For this purpose, we will download a free text file from the [Gutenberg Project]
 We will download this files using the command `wget` on our CLI.
 - First, let's create a new directory: `mkdir dstapas`
 - Change directories to navigate to `dstapas`
-- Next download the text file [from Github](https://github.com/clizarraga-UAD7/Datasets/blob/main/TheRaven.txt)
+- Next download the text file [from Github](https://github.com/clizarraga-UAD7/Datasets/blob/main/texts/TheRaven.txt)
     - You can use the `wget https://raw.githubusercontent.com/clizarraga-UAD7/Datasets/main/texts/TheRaven.txt` to save this file to your current directory if `wget` is available.
 - Ensure that your text file is stored in `dstapas`. You can do this by moving `mv` or copying `cp` the file
 - Let's check the file with `less` and `find`
