@@ -200,11 +200,13 @@ We can check the [Man Pages](https://www.linuxcommand.org/lc3_man_pages/man1.htm
 
 ```
 Let's give this a try by searching for the word "raven" in TheRaven.txt. We will use different flags and compare behaviour:
-- `grep -c "raven" ~/datasciencetapas/TheRaven.txt`
-- `grep -h "raven" ~/datasciencetapas/TheRaven.txt`
-- `grep -hi "raven" ~/datasciencetapas/TheRaven.txt`
-- `grep -hin "raven" ~/datasciencetapas/TheRaven.txt`
-- `grep -win "raven" ~/datasciencetapas/TheRaven.txt`
+| Examples | Description |
+| :--      | :--         |
+|`grep -c "raven" ~/datasciencetapas/TheRaven.txt` | search for "raven", case sensitive, and print no. of instances |
+|`grep -h "raven" ~/datasciencetapas/TheRaven.txt` | search for "raven", case sensitive, and print lines |
+|`grep -hi "raven" ~/datasciencetapas/TheRaven.txt` | search for "raven", ignore case |
+|`grep -hin "raven" ~/datasciencetapas/TheRaven.txt` |search for "raven", ignore case, print the line and line number |
+|`grep -win "raven" ~/datasciencetapas/TheRaven.txt` | search for whole word matches for "raven", ignore case, print line number |
 
 ##### Learning common regex metacharacters
 
@@ -232,7 +234,7 @@ Then there are:
 - the regular expression `comb\b` will match _comb_ and _honeycomb_ but not _combine_.
 - the regular expression `\brespect\b` will match _respect_ but not _respectable_ or _disrespectful_.
 
-Use case: how many lines in the poem end with the 'nevermore."'? Try `grep -ni 'Nevermore."$'  ~/TheRaven.txt`
+Use case: how many lines in the poem end with the 'nevermore."'? Try `grep -ni 'Nevermore..$'  ~/TheRaven.txt`
 
 Other useful special characters are:
 
@@ -253,10 +255,13 @@ Other useful special characters are:
 | `grep -in '\bsmil' TheRaven.txt` | Print the line number and line starting with word `smil` | 
 | `grep -c '\bthe\b' TheRaven.txt` | Count the number of lines that include the word ` the ` |
 | `grep -c 'ing\b' TheRaven.txt` | Count the number of lines that include a word ending with `ing` |
-| `grep -E -w -i 'Raven|night' TheRaven.txt`| Does a multiple search for lines that contain the word _Raven_ and _night_ |
+| `grep -E -w -i 'Raven\|night' TheRaven.txt` | Does a multiple search for lines that contain the word _Raven_ and _night_ |
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Info_black.png/240px-Info_black.png" width="48"> You can try this [regular expressions online tool](https://grep.js.org) or [this other](https://regex101.com) 
 
+You can also use `grep` with `history`, to search through all the commands you've used:
+
+`history | grep <keyword>`  
 ***
 
 ### Sed (stream editor). 
@@ -284,6 +289,7 @@ sed OPTIONS... [SCRIPT] [INPUTFILE...]
 
 If no `-e`, `--expression`, `-f`, or `--file` option is given, then the first non-option argument is taken as the sed script to interpret.  All remaining arguments are names  of  input  files;  if  no  input  files  are specified, then the standard input is read.
 
+First, let's make a copy of our file. We will then try the following commands:
 
 | Examples | Description |
 | :--      | :--         |
