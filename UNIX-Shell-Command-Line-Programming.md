@@ -202,11 +202,11 @@ We can check the [Man Pages](https://www.linuxcommand.org/lc3_man_pages/man1.htm
 Let's give this a try by searching for the word "raven" in TheRaven.txt. We will use different flags and compare behaviour:
 | Examples | Description |
 | :--      | :--         |
-|`grep -c "raven" ~/datasciencetapas/TheRaven.txt` | search for "raven", case sensitive, and print no. of instances |
-|`grep -h "raven" ~/datasciencetapas/TheRaven.txt` | search for "raven", case sensitive, and print lines |
-|`grep -hi "raven" ~/datasciencetapas/TheRaven.txt` | search for "raven", ignore case |
-|`grep -hin "raven" ~/datasciencetapas/TheRaven.txt` |search for "raven", ignore case, print the line and line number |
-|`grep -win "raven" ~/datasciencetapas/TheRaven.txt` | search for whole word matches for "raven", ignore case, print line number |
+|`grep -c raven ~/datasciencetapas/TheRaven.txt` | search for "raven", case sensitive, and print no. of instances |
+|`grep -h raven ~/datasciencetapas/TheRaven.txt` | search for "raven", case sensitive, and print lines |
+|`grep -hi raven ~/datasciencetapas/TheRaven.txt` | search for "raven", ignore case |
+|`grep -hin raven ~/datasciencetapas/TheRaven.txt` |search for "raven", ignore case, print the line and line number |
+|`grep -win raven ~/datasciencetapas/TheRaven.txt` | search for whole word matches for "raven", ignore case, print line number |
 
 ##### Learning common regex metacharacters
 
@@ -262,6 +262,10 @@ Other useful special characters are:
 You can also use `grep` with `history`, to search through all the commands you've used:
 
 `history | grep <keyword>`  
+
+GREP can also be used for all files in a directory:
+
+`grep -i raven ~/datasciencetapas`
 ***
 
 ### Sed (stream editor). 
