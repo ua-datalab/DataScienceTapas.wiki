@@ -391,9 +391,15 @@ Options:
 
 ***
 
+Some other cool command line based tools:
+- `mogrify`: https://imagemagick.org/script/mogrify.php
+- `ffmpeg`: https://ffmpeg.org
+- `scp`: https://www.man7.org/linux/man-pages/man1/scp.1.html
+- `rsync`: https://linux.die.net/man/1/rsync
+***
 
 Created: 04/13/2022 (C. Lizárraga); 
-Last update: 01/19/2024 (C. Lizárraga)
+Last update: 01/24/2024 (C. Lizárraga)
 
 
 <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/png/by-nc-sa.png" width="128">  [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/)
