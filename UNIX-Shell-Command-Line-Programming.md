@@ -12,7 +12,16 @@ The user can interact with the [Operating System](https://en.wikipedia.org/wiki/
 
 ***
 
-### UNIX Shells
+### Requirements
+- Mac or Linux- simply find and open the `Terminal` application on your system
+- Windows- set up Git for Windows. Instructions: https://carpentries.github.io/workshop-template/install_instructions/#shell
+- Cloud- Please see your options for cloud shell access here: https://github.com/ua-datalab/DataScienceTapas/wiki/Command-Line-Interface#cli-options
+
+***
+
+#### Introduction
+
+A shell is a system program where users can type commands to control their computer. This is analogous to using the Graphical User Interface for pointing and clicking. Shell uses text inputs from the keyboard in order to move to different directories, delete or create files, perform search and use many other useful tools.
 
 There is a wide family of available of [UNIX shells](https://en.wikipedia.org/wiki/Unix_shell). We mention the most current used ones that come by default in Linux and MacOS systems:
 
@@ -25,13 +34,7 @@ The Z Shell has backward compatibility with the Bash Shell have similar function
 
 Or to find if `bash` is in your predefined PATHs, you can type `which bash` to see if you have available from your environment variables. 
 
-You could use the command `find` to locate a program:
-
-`find / -name bash -print`, which translates to _find from where, what filename and then print_. 
-
-One of the advantages of working with these Shells is that, they inherit the some editing commands from the [GNU Emacs Editor](https://en.wikipedia.org/wiki/GNU_Emacs). This allows us to move our cursor to move and "edit" the command line text.
-
-For completeness we [summarize these commands](https://ccrma.stanford.edu/guides/package/emacs/emacs.html), because we will be using them extensively:
+Some useful keyboard commands for navigating your shell. We [summarize these commands](https://ccrma.stanford.edu/guides/package/emacs/emacs.html), because we will be using them extensively:
 
 | Command | Action |
 | :--     | :--    |
@@ -42,6 +45,10 @@ For completeness we [summarize these commands](https://ccrma.stanford.edu/guides
 | `ESC`, `b`    | Moves the cursor one word **Backward** |
 | `Ctrl+a`  | Moves the cursor to the **beginning of line** |
 | `Ctrl+e`  | Moves the cursor to the **end of line** |
+
+Some other commands:
+| Command | Action |
+| :--     | :--    |
 | `Ctrl+p`  | Moves the cursor to the **previous line** in commands history|
 | `Ctrl+n`  | Moves the cursor to the **next line** in commands history|
 | **Memory buffer** |         |
@@ -50,7 +57,34 @@ For completeness we [summarize these commands](https://ccrma.stanford.edu/guides
 
 Having these commands in mind, will ease our job of command line editing when needed. 
 
-Also, take advantage of the word completion capability offered by the Shell, for example in the case of long file/directory names. 
+Also, take advantage of the word completion capability offered by the Shell, for example in the case of long file/directory names.
+
+***
+
+***
+#### Some simple commands and points to start off our Shell journey:
+
+The structure of a shell command:
+
+<img src="[Assets/icon.png](https://github.com/ua-datalab/DataScienceTapas/blob/main/images/shell_command_structure.png)" width="200">
+
+[Image from [Software carpentries](https://swcarpentry.github.io/shell-novice/02-filedir.html)]
+
+Some commands to know: 
+- `pwd`: prints the name of the working directory. Useful to double check one's current location
+- `man`: opens up the General Command Manual. Type `q` to escape
+- `ls`: lists all contents of the directory you are in. Some useful flags:
+    - `-F`
+    - `--help`
+    - `-a`
+    - `-d`: list directories, not their contents
+- `cd`: allows us to change directories
+- CLI uses both absolute and relative paths.
+    - `.` or period stands for the current directory, 
+    - `..` for its parent directory. 
+    - `~` stands for home. You can use relative paths while navigating the shell.
+- `clear`: to remove all printed statements from your shell window
+- `history`: lists all previous commands used in the session
 
 ***
 
@@ -66,7 +100,7 @@ Also, take advantage of the word completion capability offered by the Shell, for
 
 ***
 
-### Text processing in the Shell
+#### Text processing in the Shell
 
 The Shell includes at least the following tools for text processing:
 * [`cut`](https://en.wikipedia.org/wiki/Cut_(Unix)):  A command-line utility that allows you to cut parts of lines from specified files or piped data and print the result to standard output.
@@ -83,8 +117,17 @@ In this tutorial we will focus on: `cut`, `grep`, `sed` and `awk` only. Perl is 
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Info_black.png/240px-Info_black.png" width="48">
 
-For this purpose, we will download a free text file from the [Gutenberg Project](https://www.gutenberg.org/ebooks/17192): [The Raven](https://www.gutenberg.org/cache/epub/17192/pg17192.txt), a Poem by Edgar Allan Poe. (Please download [this short text file from Github](https://github.com/clizarraga-UAD7/Datasets/blob/main/TheRaven.txt))
+For this purpose, we will download a free text file from the [Gutenberg Project](https://www.gutenberg.org/ebooks/17192): [The Raven](https://www.gutenberg.org/cache/epub/17192/pg17192.txt), a Poem by Edgar Allan Poe.
 
+We will download this files using the command `wget` on our CLI.
+- First, let's create a new directory: `mkdir dstapas`
+- Change directories to navigate to `dstapas`
+- Next download the text file [from Github](https://github.com/clizarraga-UAD7/Datasets/blob/main/TheRaven.txt)
+    - You can use the `wget https://raw.githubusercontent.com/clizarraga-UAD7/Datasets/main/texts/TheRaven.txt` to save this file to your current directory if `wget` is available.
+- Ensure that your text file is stored in `dstapas`. You can do this by moving `mv` or copying `cp` the file
+- Let's check the file with `less` and `find`
+    - `find ~/Downloads -name TheRaven.txt`
+    - `less 10 TheRaven.txt`
 *** 
 
 #### Cut - A command-line utility for extracting sections of a line.
@@ -135,7 +178,7 @@ We can check the [Man Pages](https://www.linuxcommand.org/lc3_man_pages/man1.htm
 
 ```
  Syntax: 
- `grep` [options] pattern [files]
+ `grep` [options] "pattern" [files]
  
  Options Description: 
  -c : This prints only a count of the lines that match a pattern. 
@@ -156,9 +199,14 @@ We can check the [Man Pages](https://www.linuxcommand.org/lc3_man_pages/man1.htm
  -C n : Prints searched line and n lines after before the result. 
 
 ```
+Let's give this a try by searching for the word "raven" in TheRaven.txt. We will use different flags and compare behaviour:
+- `grep -c "raven" ~/datasciencetapas/TheRaven.txt`
+- `grep -h "raven" ~/datasciencetapas/TheRaven.txt`
+- `grep -hi "raven" ~/datasciencetapas/TheRaven.txt`
+- `grep -hin "raven" ~/datasciencetapas/TheRaven.txt`
+- `grep -win "raven" ~/datasciencetapas/TheRaven.txt`
 
 ##### Learning common regex metacharacters
-
 
 Square brackets can be used to define a list or range of characters to be found. So:
 
@@ -166,6 +214,8 @@ Square brackets can be used to define a list or range of characters to be found.
 `[A-Z]` matches any upper case letter. <br>
 `[A-Za-z]` matches any upper or lower case letter. <br>
 `[A-Za-z0-9]` matches any upper or lower case letter or any digit. <br>
+
+Try: `grep -hin "[q]"  ~/TheRaven.txt`
 
 Then there are:
 
@@ -181,6 +231,8 @@ Then there are:
 - the regular expression `\bword` will match _word_, _wordless_, and _wordlessly_.
 - the regular expression `comb\b` will match _comb_ and _honeycomb_ but not _combine_.
 - the regular expression `\brespect\b` will match _respect_ but not _respectable_ or _disrespectful_.
+
+Use case: how many lines in the poem end with the 'nevermore."'? Try `grep -ni 'Nevermore."$'  ~/TheRaven.txt`
 
 Other useful special characters are:
 
