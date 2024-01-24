@@ -129,7 +129,7 @@ We will download this files using the command `wget` on our CLI.
 - Ensure that your text file is stored in `dstapas`. You can do this by moving `mv` or copying `cp` the file
 - Let's check the file with `less` and `find`
     - `find ~/Downloads -name TheRaven.txt`
-    - `less 10 TheRaven.txt`
+    - `less TheRaven.txt 10`
 *** 
 
 #### Cut - A command-line utility for extracting sections of a line.
