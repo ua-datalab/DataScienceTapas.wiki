@@ -67,7 +67,7 @@ Also, take advantage of the word completion capability offered by the Shell, for
 
 The structure of a shell command:
 
-<img src="[Assets/icon.png](https://github.com/ua-datalab/DataScienceTapas/blob/main/images/shell_command_structure.png?raw=true)" width="200">
+<img src="[Assets/icon.png](https://github.com/ua-datalab/DataScienceTapas/blob/main/images/shell_command_structure.png)" width="200">
 
 [Image from [Software carpentries](https://swcarpentry.github.io/shell-novice/02-filedir.html)]
 
