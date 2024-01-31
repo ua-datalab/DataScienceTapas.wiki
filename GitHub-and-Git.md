@@ -331,3 +331,13 @@ Here are a number of resources you may want to check out:
 - [The Carpentries Git/GitHub lesson](https://swcarpentry.github.io/git-novice/index.html)
 - The FOSS lesson on Shell, Git/Github ([here](https://foss.cyverse.org/00_basics/)) and Version control ([here](https://foss.cyverse.org/05_version_control/))
 - [The GitHub Desktop App](https://desktop.github.com/)
+
+---
+
+Created: 01/30/2024 (M. Cosi).
+
+
+<img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/png/by-nc-sa.png" width="128">  [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+
+[<img src="https://datascience.arizona.edu/sites/default/files/Data%20Science%20Institute_Webheader%20%281%29.svg" width="256">](https://datascience.arizona.edu)
