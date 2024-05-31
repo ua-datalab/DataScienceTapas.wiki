@@ -168,13 +168,9 @@ Likely, this will output 100s of lines, therefore if you want to check on your o
 
 ## HPC, SLURM and Jobs Submissions
 
-<figure style="display: flex; justify-content: center;">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Slurm_logo.svg/1200px-Slurm_logo.svg.png" alt="SLURM" style="width: 300px; margin-right: 20px;">
-    <img src="https://static.wikia.nocookie.net/enfuturama/images/8/80/Slurm-1-.jpg" alt="Slurm futurama" style="width: 300px;">
-</figure>
-<figcaption style="text-align: center;">
-    SLURM not <a href="https://futurama.fandom.com/wiki/Slurm" style="text-decoration: none; color: blue;">Slurm</a>.
-</figcaption>
+![slurm-vs-slurm](https://raw.githubusercontent.com/ua-datalab/DataScienceTapas/main/images/slurm-vs-slurm.png)
+
+Slurm not [*Slurm*](https://futurama.fandom.com/wiki/Slurm).
 
 All of the UA HPC systems run on a workload manager and job scheduler named [SLURM](https://slurm.schedmd.com/documentation.html) (Simple Linux Utility for Resource Management). It's designed to manage and schedule computing resources such as CPUs, GPUs, memory, and storage across a cluster of interconnected nodes.
 
@@ -187,18 +183,18 @@ There are 2 ways one can submit jobs onto the HPC system. The first is to run a 
 
 As we are not going to be using batch submissions, we are not going to be going into too much detail. However, here is what you need to know. For more details on running batch jobs, visit the [official documentation page on batch jobs](https://uarizona.atlassian.net/wiki/spaces/UAHPC/pages/75989875/Running+Jobs+with+Slurm).
 
-!!! Note "Writing a Batch Script"
+⚠️ **Note**: Writing a Batch Script ⚠️ 
 
-    Batch scripts require a number of job **directives**. These are similar to the Dockerfile instructions, but instead of telling Docker how to build the image, these instead tell the SLURM system what to do with the job. The essential directives are the following:
+Batch scripts require a number of job **directives**. These are similar to the Dockerfile instructions, but instead of telling Docker how to build the image, these instead tell the SLURM system what to do with the job. The essential directives are the following:
 
-    |Directive|Purpose|
-    |-|-|
-    | `#SBATCH --account=group_name`	| Specify the account where hours are charged. |
-    | `#SBATCH --partition=partition_name` |	Set the job partition. This determines your job's priority and the hours charged. |
-    | `#SBATCH --time=DD-HH:MM:SS` |	Set the job's runtime limit in days, hours, minutes, and seconds. A single job cannot exceed 10 days or 240 hours. |
-    | `#SBATCH --nodes=N`	| Allocate N nodes to your job. |
-    | `#SBATCH --cpus-per-task=M` <br> and <br> `#SBATCH --ntasks=N` | ntasks specifies the number of tasks (or processes) the job will run. By default, you will be allocated one CPU/task. This can be increased by including the additional directive --cpus-per-task. |
-    | `#SBATCH --mem=Ngb`	| Select N gb of memory per node. If "gb" is not included, this value defaults to MB. |
+|Directive|Purpose|
+|-|-|
+| `#SBATCH --account=group_name`	| Specify the account where hours are charged. |
+| `#SBATCH --partition=partition_name` |	Set the job partition. This determines your job's priority and the hours charged. |
+| `#SBATCH --time=DD-HH:MM:SS` |	Set the job's runtime limit in days, hours, minutes, and seconds. A single job cannot exceed 10 days or 240 hours. |
+| `#SBATCH --nodes=N`	| Allocate N nodes to your job. |
+| `#SBATCH --cpus-per-task=M` <br> and <br> `#SBATCH --ntasks=N` | ntasks specifies the number of tasks (or processes) the job will run. By default, you will be allocated one CPU/task. This can be increased by including the additional directive --cpus-per-task. |
+| `#SBATCH --mem=Ngb`	| Select N gb of memory per node. If "gb" is not included, this value defaults to MB. |
 
     After setting your directives, you can instruct the HPC to do what you require similar to a bash script.
 
@@ -229,12 +225,12 @@ As we are not going to be using batch submissions, we are not going to be going 
     blastp -query $query_file -db $database_file -out $output_file -evalue 0.001 -num_threads $SLURM_CPUS_PER_TASK
     ```
 
-    !!! Tip "Submitting a Batch Script"
+😏 **Tip**: Submitting a Batch Script 😏 
 
-        - To submit jobs you need to use `sbatch`, such as `sbatch script.slurm`
-        - To cancel your job you do `scancel`, such as `scancel $JOBID` or `scancel -u $NETID`
+ - To submit jobs you need to use `sbatch`, such as `sbatch script.slurm`
+ - To cancel your job you do `scancel`, such as `scancel $JOBID` or `scancel -u $NETID`
 
-        This will submit your job to the queue. Execution will depend on your submission type (partition).
+This will submit your job to the queue. Execution will depend on your submission type (partition).
 
 #### Launching an Interactive Node
 
@@ -267,18 +263,19 @@ interactive -n 8 -m 16GB -a datalab -t 02:00:00
 
 The above example will request an interactive node with 8 cores, 16GB RAM, "charging" the datalab, running for 2 hours. Try it!  
 
-!!! Note "Modules"
-    There are 100s of tools installed on the HPC, few of which are available on the login screen. These tools are available only during a batch job submission or within interactive jobs.
+⚠️ **Note**: Modules ⚠️ 
 
-    To see what tools are already running, or which are available, you will need to use the `module` command.
+There are 100s of tools installed on the HPC, few of which are available on the login screen. These tools are available only during a batch job submission or within interactive jobs.
 
-    !!! tip "Helpful `module` commands"
-        |Command|Purpose|
-        |-|-|
-        |`module list`| Lists loaded modules|
-        |`module avail`| Lists available modules|
-        |`module spider`| Lists ALL modules|
-        |`module load`| Loads a module|
-        |`module help`| Help command!|
+To see what tools are already running, or which are available, you will need to use the `module` command.
+
+😏 **Tip**: Helpful `module` commands 😏 
+|Command|Purpose|
+|-|-|
+|`module list`| Lists loaded modules|
+|`module avail`| Lists available modules|
+|`module spider`| Lists ALL modules|
+|`module load`| Loads a module|
+|`module help`| Help command!|
 
 ---
