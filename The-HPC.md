@@ -1,7 +1,4 @@
-<figure markdown>
-  ![sin-2-app](assets/logos/sin-app-slurm.png)
-    <figcaption> Singularity > Apptainer and working with the [SLURM workload manager](https://slurm.schedmd.com/documentation.html) (HPC scheduler). </figcaption>
-</figure>
+![hpc_head](https://uarizona.atlassian.net/wiki/download/thumbnails/75988994/computing.png?version=2&modificationDate=1702275793513&cacheVersion=1&api=v2&width=674&height=250)
 
 !!! Success "Expected Outcomes"
     - Being able to log onto the HPC and start an interactive node
