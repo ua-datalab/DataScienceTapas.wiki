@@ -10,28 +10,9 @@
 
 ---
 
-Through FOSS and FOSS+ we have learned about container technology and how it can affect reproducibility by wrapping all the necessary components that allow a specific software to be executed. 
-
-Similar to Docker, Singularity/Apptainer is a powerful tool that enables researchers to package entire environments, including software dependencies and libraries, into a single executable file.
-
-**Unlike other containerization platforms, Singularity/Apptainer is designed with [HPC](https://en.wikipedia.org/wiki/High-performance_computing) in mind, allowing seamless integration with cluster computing environments.**
-
-The biggest difference between Docker and Singularity/Apptainer, is that with the latter *you do **not** require sudo priviledges*. Exciting!
-
-In this workshop, we are going to learn how we can use Singularity/Apptainer on the UA HPC, covering orientation of the HPC, and executing Singularity/Apptainer control commands.
-
----
-
 ## A 10,000ft View of the HPC
 
-[Next week](10_hpc.md) (Apr 04th) [Chris Reidy](https://datascience.arizona.edu/person/chris-reidy) from [UITS](https://it.arizona.edu/) is going to talk in more details regarding the hardware specifications of the UA HPC systems. 
-
-Here, we are going to concentrate on *HOW* to operate the HPC system as a general user.
-
-!!! warning "Who is this lesson for?"
-    This workshop is  primarely aimed to UA students, grad students, faculty and staff as being part of the University of Arizona grants you access to the UA HPC. 
-    
-    If you are not part of UA... *you're still very welcome to take part of this lesson!* You may not be able to execute the commands but you can still walk out of this with a good understanding of your institution's own HPC and Singularity/Apptainer. Everyone's welcome!
+In this lesson, are going to concentrate on *HOW* to operate the HPC system as a general user.
 
 ### Logging onto the HPC
 
@@ -46,7 +27,7 @@ Type your UA password and if successful you'll be greeted with a two-factor logi
 1. Protect from attacks.
 2. Select what HPC system you want to use.
 
-!!! warning "Note: the Bastion server is NOT YET the HPC! Here you cannot submit jobs or run analyes. Type `shell` in order to select what system you want to use."
+⚠️ **Note**: the Bastion server is NOT YET the HPC! Here you cannot submit jobs or run analyses. Type `shell` in order to select what system you want to use. ⚠️ 
 
 The whole process (from logging to selecting the system) looks like the following:
 
@@ -92,11 +73,9 @@ $ elgato
 
 At this point you are in the Login Node, where you can submit jobs or ask for an interactive node.
 
-<figure markdown>
-  ![nodes](https://uarizona.atlassian.net/wiki/download/thumbnails/75989999/HPCDiagram_FileTransfers.png?version=1&modificationDate=1696282205000&cacheVersion=1&api=v2&effects=drop-shadow&width=1124&height=686)
-    <figcaption> A representation of what the HPC structure and its various nodes. [Source](https://uarizona.atlassian.net/wiki/spaces/UAHPC/pages/75989999/HPC+Quick+Start). </figcaption>
-</figure>
+![nodes](https://uarizona.atlassian.net/wiki/download/thumbnails/75989999/HPCDiagram_FileTransfers.png?version=1&modificationDate=1696282205000&cacheVersion=1&api=v2&effects=drop-shadow&width=1124&height=686)
 
+A representation of what the HPC structure and its various nodes. [Source](https://uarizona.atlassian.net/wiki/spaces/UAHPC/pages/75989999/HPC+Quick+Start).
 
 ### Choosing a System
 
