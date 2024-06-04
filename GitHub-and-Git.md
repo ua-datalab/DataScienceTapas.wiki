@@ -246,7 +246,17 @@ You should receive something simiar to
 Hi <user>! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-If you received this then your computer is successfully connected to GitHub and can add local changes!
+If you received this then your computer is successfully connected to GitHub!
+
+Now we need to tell git who we are:
+
+```
+git config --global user.name "<GitHub username>"
+git config --global user.email "<GitHub email>"
+```
+
+❓ **Why do we have to do *both* ssh and git configurations?**
+❗ Because remember: Git and GitHub are two different entities -- we establish connectivity to GitHub vi ssh, and we give credentials to Git so it knows who we are. 
 
 ---
 
@@ -278,8 +288,8 @@ Your code is now available to you on your machine, and you can add and modify fi
 
 Once you have modified your code locally, you still have to **push** it to the repository. Prior to doing so there are a couple of steps you should do:
 
-- `git status``: it checkes on the status of the repository (files that have been modified, deleted, added - from either local or in the online repository)
-- `git pull``: it checks and "pulls" changes from the online repository to your local repository. It ensures that you are always updated on the repository files and it can save a lot of time in case there are clashing commits from different users.
+- `git status`: it checkes on the status of the repository (files that have been modified, deleted, added - from either local or in the online repository)
+- `git pull`: it checks and "pulls" changes from the online repository to your local repository. It ensures that you are always updated on the repository files and it can save a lot of time in case there are clashing commits from different users.
 
 To do so:
 
